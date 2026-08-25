@@ -5,14 +5,19 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import MovieCard from './components/MovieCard'
 
+// if else -->  {condition ? (if) : (else)}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const movieNumber = 1;
 
   return (
     <>
-      <MovieCard movie={{title: "Inception", release_date: "2014"}}/>
+      {movieNumber === 1 ? (
+        <MovieCard movie={{title: "Inception", release_date: "2014"}}/>
+      ): <MovieCard movie={{title: "Tenet", release_date: "2016"}}/>}
+      
     </>
   )
 }
 
-export default App
+export default App;
