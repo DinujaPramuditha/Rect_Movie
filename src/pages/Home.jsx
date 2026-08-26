@@ -1,19 +1,49 @@
 import MovieCard from "../components/MovieCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import '../css/Home.css'
+import { getPopularMovies } from "../services/api";
+import { getPopularMovies, searchMovies } from "../services/api";
 
 function Home(){
     const [searchQuery, setSearchQuery] = useState("");
-    const movies = [
-        {id: 1, title: "John wick", relese_date: "2020"},
-        {id: 2, title: "Terminator", relese_date: "1999"},
-        {id: 3, title: "Odessy", relese_date: "2026"}
-    ];
+    const [movies, setMovies] = useState([]);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true);
+    
+    useEffect(()=> {
+        const loadPopularMovies = async () => {
+            try{
+                const popularMovies = await getPopularMovies()
+                setMovies(popularMovies)
+            }catch (err){
+                console.log(err);
+                setError("Fielded to load movies...")
+            }
+            finally{
+                setLoading(false)
+            }
+        }
+        loadPopularMovies()
+    }, [])
 
     // js Arrow function
-    const handleSearch = (e) =>  {
+    const handleSearch = async (e) =>  {
         e.preventDefault()
-        alert(searchQuery)
-        setSearchQuery("")
+        if(!searchQuery.trim()) return
+        if (loading) return
+
+        setLoading(true)
+        try{
+            const searchResults = await searchMovies(searchQuery);
+            setMovies(searchResults)
+            setError(null)
+        }catch(err){
+            console.log(err)
+            setError("Faild to search movies...")
+        }finally{
+            setLoading(false)
+        }
+        setSearchQuery("");
     }
 
     return(
@@ -24,11 +54,13 @@ function Home(){
                 <button type="submit" className="search-btn">Search</button>
             </form>
 
-            <div className="movie-grid">
+            {error && <div className="error-message">{error}</div>}
+
+        {loading ? <div className="loading">loading...</div> : <div className="movie-grid">
                 {movies.map((movie)=> 
                    (<MovieCard movie={movie} key={movie.id}/>
                 ))}
-            </div>
+            </div>}
         </div>
     )
 
