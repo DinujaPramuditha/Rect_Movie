@@ -10,7 +10,7 @@ function Home(){
     ];
 
     // js Arrow function
-    const handleSearch = () =>  {
+    const handleSearch = (e) =>  {
         e.preventDefault()
         alert(searchQuery)
         setSearchQuery("")
@@ -23,9 +23,10 @@ function Home(){
                 value={searchQuery} onChange={(e)=> setSearchQuery(e.target.value)} />
                 <button type="submit" className="search-btn">Search</button>
             </form>
+
             <div className="movie-grid">
                 {movies.map((movie)=> 
-                    movie.title.toLowerCase().startsWith(searchQuery) && (<MovieCard movie={movie} key={movie.id}/>
+                   (<MovieCard movie={movie} key={movie.id}/>
                 ))}
             </div>
         </div>
