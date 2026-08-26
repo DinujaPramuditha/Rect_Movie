@@ -4,19 +4,22 @@ import MovieCard from './components/MovieCard'
 import Home from './pages/Home'
 import {Routes, Route} from 'react-router-dom'
 import Favorites from './pages/Favorites'
+import NavBar from './components/NavBar'
 
 // if else -->  {condition ? (if) : (else)}
 
 function App() {
-  const movieNumber = 1;
 
   return (
-    <main className='main-content'>
+    <div>
+      <NavBar />
+      <main className='main-content'>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/favorites" element={<Favorites />} />
       </Routes>
     </main>
+    </div>
   )
 }
 
